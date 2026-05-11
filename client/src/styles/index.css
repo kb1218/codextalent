@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-100 font-sans text-slate-900 antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(191, 219, 254, 0.45), transparent 26%),
+      radial-gradient(circle at top right, rgba(209, 250, 229, 0.35), transparent 24%),
+      linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-slate-900;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen bg-transparent text-slate-900;
+  }
+
+  .page-shell {
+    @apply grid gap-6;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  .card-subtle {
+    @apply rounded-3xl border border-slate-200 bg-slate-50 shadow-sm;
+  }
+
+  .section-kicker {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-blue-600;
+  }
+
+  .stats-grid {
+    @apply grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-4;
+  }
+
+  .dashboard-grid {
+    @apply grid grid-cols-12 gap-5;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm transition duration-200 placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-4 focus:ring-blue-100;
+  }
+
+  .field-select {
+    @apply field-input appearance-none;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-2xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-200 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-100 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply inline-flex min-h-11 items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-600 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-100 focus:outline-none focus:ring-4 focus:ring-rose-100 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600;
+  }
+
+  .soft-badge {
+    @apply inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600;
+  }
+
+  .nav-link-dashboard {
+    @apply flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-600 transition duration-200 hover:bg-slate-100 hover:text-slate-900;
+  }
+
+  .nav-link-dashboard-active {
+    @apply bg-blue-50 text-blue-700 shadow-sm;
+  }
+
+  .metric-card {
+    @apply rounded-3xl border border-slate-200 bg-white p-5 shadow-sm;
+  }
+
+  .metric-card-accent {
+    @apply rounded-3xl border border-slate-200 p-5 shadow-sm;
+  }
+
+  .metric-card-violet {
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+  }
+
+  .metric-card-gold {
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+  }
+
+  .metric-card-cyan {
+    background: linear-gradient(180deg, #ffffff 0%, #f3fbff 100%);
+  }
+
+  .student-row {
+    @apply flex w-full items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white px-5 py-4 text-left transition duration-200 hover:border-slate-300 hover:bg-slate-50;
+  }
+
+  .student-row-active {
+    @apply border-blue-200 bg-blue-50 shadow-sm;
+  }
+}
+
+.chart-grid-line {
+  stroke: rgba(148, 163, 184, 0.24);
+  stroke-width: 1;
+}
+
+.chart-area {
+  fill: rgba(59, 130, 246, 0.12);
+}
+
+.chart-line {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-line-alt {
+  fill: none;
+  stroke: #0f766e;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-point {
+  fill: white;
+  stroke: #2563eb;
+  stroke-width: 3;
+}
+
+.chart-label {
+  fill: #64748b;
+  font-size: 12px;
+}
+
+.chart-bar-bg {
+  fill: rgba(226, 232, 240, 0.9);
+}
+
+.chart-bar-fill {
+  fill: url(#chartBarGradient);
+}
+
+.chart-ring-track {
+  stroke: rgba(226, 232, 240, 1);
+}
+
+.chart-ring-fill {
+  stroke: #2563eb;
+}

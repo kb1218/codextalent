@@ -1,0 +1,26 @@
+[build]
+  # Install both server and client deps, then build the React client
+  command = "cd server && npm install && cd ../client && npm install && npm run build"
+  publish = "client/dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# Bundle the server as a Netlify Function using esbuild (ESM)
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["server/**"]
+
+# Route all /api/* calls to the serverless Express function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback — React Router handles all routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,21 @@
+{
+  "name": "talent-iq",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm.cmd install --workspaces",
+    "dev": "start cmd /k \"cd /d server && npm.cmd run dev\" && start cmd /k \"cd /d client && npm.cmd run dev\"",
+    "dev:client": "npm.cmd --prefix client run dev",
+    "dev:server": "npm.cmd --prefix server run dev",
+    "build": "npm.cmd --prefix client run build",
+    "start": "npm.cmd --prefix server start"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.10.3",
+    "@supabase/supabase-js": "^2.105.4"
+  }
+}
